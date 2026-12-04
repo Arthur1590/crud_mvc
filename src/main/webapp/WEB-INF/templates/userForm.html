@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователь</title>
+</head>
+<body>
+<h2 th:if="${user.id == null}">Новый пользователь</h2>
+<h2 th:if="${user.id != null}">Изменить пользователя</h2>
+
+<form th:action="@{/users/save}" th:object="${user}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Имя:</label><br>
+    <input type="text" th:field="*{name}">
+    <p style="color: red" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+    <br>
+
+    <label>Фамилия:</label><br>
+    <input type="text" th:field="*{lastName}">
+    <p style="color: red" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+    <br>
+
+    <label>Email:</label><br>
+    <input type="text" th:field="*{email}">
+    <p style="color: red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+    <br>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<br>
+<a th:href="@{/users}">Назад</a>
+</body>
+</html>
