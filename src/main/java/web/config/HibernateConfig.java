@@ -1,6 +1,5 @@
 package web.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
@@ -19,9 +18,12 @@ import java.util.Properties;
 @PropertySource("classpath:db.properties")
 public class HibernateConfig {
 
-    @Autowired
-    private Environment env;
 
+    private final Environment env;
+
+    public HibernateConfig(Environment env) {
+        this.env = env;
+    }
     @Bean
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
